@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kwant — AI trener personalny | Zapisz się na testy</title>
+<meta name="description" content="Kwant: plan treningowy, kalorie, makra, kroki i cotygodniowy check-in. Reguły liczą. AI komunikuje. Zapisz się na testy.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%239B2242'/%3E%3Cellipse cx='50' cy='50' rx='40' ry='16' fill='none' stroke='%23E88AA5' stroke-width='4.5' transform='rotate(-24 50 50)'/%3E%3Cpath d='M34 22 V78 M67 22 L41 47 M45 52 L69 78' fill='none' stroke='white' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='86.5' cy='33.7' r='6' fill='%23E88AA5'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#131014;--card:#1F1A20;--text:#F6F1F3;--muted:#C9B8BF;--accent:#E5486C;--burgundy:#9B2242;--border:#3A2B33}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+a{color:#FFB3C2}header{position:sticky;top:0;background:rgba(19,16,20,.92);border-bottom:1px solid var(--border);backdrop-filter:blur(8px)}
+.wrap{max-width:1024px;margin:0 auto;padding:0 20px}.bar{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.brand{display:flex;gap:10px;align-items:center;font-weight:800;color:var(--text);text-decoration:none}
+.btn{display:inline-block;background:var(--burgundy);color:#fff;text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:700;border:0;cursor:pointer;font-size:1rem}
+.btn.secondary{background:transparent;border:1px solid var(--border);color:var(--text)}
+.hero{padding:64px 0 40px;text-align:center}.hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;margin:24px 0 12px}
+.hero p{color:var(--muted);font-size:1.15rem;max-width:680px;margin:0 auto 28px}.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+section{padding:40px 0}h2{font-size:1.8rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px}.card p{color:var(--muted)}
+form{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;display:grid;gap:14px;max-width:560px}
+label{font-weight:600}input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:#171218;color:var(--text);font-size:1rem;margin-top:6px}
+.check{font-weight:400;color:var(--muted)}.check input{width:auto;margin-right:8px}
+.note{color:var(--muted);font-size:.95rem}.msg{font-weight:700}footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#start"><svg width="36" height="36" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#9B2242"/><ellipse cx="50" cy="50" rx="40" ry="16" fill="none" stroke="#E88AA5" stroke-width="4.5" transform="rotate(-24 50 50)"/><path d="M34 22 V78 M67 22 L41 47 M45 52 L69 78" fill="none" stroke="white" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="86.5" cy="33.7" r="6" fill="#E88AA5"/></svg>Kwant</a>
+<a class="btn" href="#zapis">Zapisz się na testy</a>
+</div></header>
+<main class="wrap" id="start">
+<div class="hero">
+<svg width="148" height="148" viewBox="0 0 100 100" role="img" aria-label="Logo Kwant — Orbita"><rect width="100" height="100" rx="22" fill="#9B2242"/><ellipse cx="50" cy="50" rx="40" ry="16" fill="none" stroke="#E88AA5" stroke-width="4.5" transform="rotate(-24 50 50)"/><path d="M34 22 V78 M67 22 L41 47 M45 52 L69 78" fill="none" stroke="white" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="86.5" cy="33.7" r="6" fill="#E88AA5"/></svg>
+<h1>Reguły liczą.<br>AI komunikuje.</h1>
+<p>Kwant to AI trener personalny oparty o Księgę Zasad v2.0: plan treningowy, kalorie i makra, cel kroków oraz cotygodniowy check-in. Deterministyczne reguły liczą liczby, a wybrany trener tłumaczy je po ludzku.</p>
+<div class="cta"><a class="btn" href="#zapis">Zapisz się na testy</a><a class="btn secondary" href="https://ai-trener-personalny-zrcm9ekhipfi2uahcghffv.streamlit.app/">Zobacz wersję testową</a></div>
+<p class="note">Wersja testowa — dane testowe mogą zniknąć przy aktualizacjach.</p>
+</div>
+<section><h2>Jak działa</h2><div class="grid">
+<div class="card"><h3>1. Diagnoza w kilka minut</h3><p>Cel, doświadczenie, sprzęt, dni treningowe i ograniczenia. Kwant pyta tylko o to, co wpływa na liczby.</p></div>
+<div class="card"><h3>2. Reguły liczą plan</h3><p>Księga Zasad v2.0 układa trening, kalorie, makra i kroki. Te same dane zawsze dają ten sam wynik.</p></div>
+<div class="card"><h3>3. Check-in co tydzień</h3><p>Masa ciała, energia, sen i motywacja. System koryguje obciążenia i żywienie, trener tłumaczy zmiany.</p></div>
+</div></section>
+<section><h2>Co dostajesz</h2><div class="grid">
+<div class="card"><h3>Plan treningowy</h3><p>Każda partia minimum 2× w tygodniu, karty ćwiczeń zamiast tabel.</p></div>
+<div class="card"><h3>Kalorie i makra</h3><p>Białko 1,8–2,2 g/kg, bezpieczne tempo zmiany masy wybierasz Ty.</p></div>
+<div class="card"><h3>Kroki i postęp</h3><p>Cel kroków bez sztywnego sufitu oraz wykresy masy, objętości i samopoczucia.</p></div>
+<div class="card"><h3>Czterech trenerów</h3><p>Victor, Maya, Jake i Neutral — ten sam system, inny ton rozmowy.</p></div>
+</div></section>
+<section id="zapis"><h2>Zapisz się na testy</h2>
+<p class="note">Szukamy 3–5 osób do pierwszych testów. Odezwiemy się e-mailem z instrukcją.</p>
+<form id="signup">
+<label>Imię<input name="name" required minlength="2" autocomplete="name"></label>
+<label>E-mail<input name="email" type="email" required autocomplete="email"></label>
+<label>Poziom<select name="experience">
+<option>Początkujący (do 6 miesięcy)</option><option>Średniozaawansowany (6 mies. – 2 lata)</option>
+<option>Zaawansowany (ponad 2 lata)</option><option>Wracam po dłuższej przerwie</option></select></label>
+<label>Sprzęt<select name="equipment">
+<option>Siłownia (pełny sprzęt)</option><option>Dom — hantle / gumy</option>
+<option>Dom — bez sprzętu</option><option>Mieszane (siłownia + dom)</option></select></label>
+<label class="check"><input type="checkbox" name="consent" required>Zgadzam się na kontakt e-mailowy w sprawie testów Kwanta.</label>
+<button class="btn" type="submit">Wyślij zgłoszenie</button>
+<p class="msg" id="msg" role="status"></p>
+</form></section>
+</main>
+<footer><div class="wrap">Kwant · kwantfit.app · <a href="https://ai-trener-personalny-zrcm9ekhipfi2uahcghffv.streamlit.app/">wersja testowa</a> · kontakt: <a href="mailto:kwantfit.app@gmail.com">kwantfit.app@gmail.com</a></div></footer>
+<script>
+document.getElementById('signup').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const msg = document.getElementById('msg');
+  const data = Object.fromEntries(new FormData(e.target).entries());
+  msg.textContent = 'Wysyłanie…';
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/kwantfit.app@gmail.com', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify({...data, _subject: 'Kwant — zgłoszenie na testy', _template: 'table'})
+    });
+    if (!r.ok) throw new Error(r.status);
+    msg.textContent = 'Dzięki! Zgłoszenie wysłane — odezwiemy się e-mailem.';
+    e.target.reset();
+  } catch (_) {
+    msg.innerHTML = 'Nie udało się wysłać. Napisz do nas: <a href="mailto:kwantfit.app@gmail.com?subject=Kwant%20—%20zgłoszenie%20na%20testy">kwantfit.app@gmail.com</a>';
+  }
+});
+</script>
+</body>
+</html>
