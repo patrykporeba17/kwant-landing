@@ -54,6 +54,7 @@ label{font-weight:600}input,select{width:100%;padding:12px;border-radius:10px;bo
 <input type="hidden" name="_subject" value="Kwant — zgłoszenie na testy">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_next" value="https://kwantfit.app/?zapis=ok#zapis">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 <label>Imię<input name="name" required minlength="2" autocomplete="name"></label>
 <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
 <label>Poziom<select name="experience">
@@ -62,12 +63,24 @@ label{font-weight:600}input,select{width:100%;padding:12px;border-radius:10px;bo
 <label>Sprzęt<select name="equipment">
 <option>Siłownia (pełny sprzęt)</option><option>Dom — hantle / gumy</option>
 <option>Dom — bez sprzętu</option><option>Mieszane (siłownia + dom)</option></select></label>
-<label class="check"><input type="checkbox" name="consent" required>Zgadzam się na kontakt e-mailowy w sprawie testów Kwanta.</label>
+<label class="check"><input type="checkbox" name="consent" value="tak — kontakt i przetwarzanie danych testowych, w tym dobrowolnych danych o zdrowiu/treningu w aplikacji" required>Mam ukończone 18 lat. Zgadzam się na kontakt e-mailowy w sprawie testów Kwanta oraz na przetwarzanie danych z tego formularza i danych dobrowolnie podanych w wersji testowej aplikacji — w tym danych o zdrowiu, treningu i żywieniu — wyłącznie w celu prowadzenia testów, zgodnie z <a href="#prywatnosc">informacją o prywatności</a>. Rozumiem, że to wersja testowa: dane mogą zniknąć przy aktualizacjach, a Kwant nie zastępuje porady lekarskiej.</label>
+<p class="note">Zgodę możesz wycofać w każdej chwili, pisząc na <a href="mailto:kwantfit.app@gmail.com">kwantfit.app@gmail.com</a> — bez wpływu na zgodność z prawem przetwarzania przed jej wycofaniem.</p>
 <button class="btn" type="submit">Wyślij zgłoszenie</button>
 <p class="msg" id="msg" role="status"></p>
 </form></section>
+<section id="prywatnosc"><h2>Prywatność i zasady testów</h2>
+<div class="card">
+<p><strong>Administrator danych:</strong> Patryk Poręba (projekt Kwant), kontakt: <a href="mailto:kwantfit.app@gmail.com">kwantfit.app@gmail.com</a>. Ta informacja dotyczy formularza zapisów na kwantfit.app oraz testowej wersji aplikacji Kwant.</p>
+<p><strong>Jakie dane i po co:</strong> w formularzu — imię, e-mail, poziom zaawansowania i dostępny sprzęt, wyłącznie po to, by wybrać testerów i wysłać im instrukcję. W aplikacji testowej możesz dobrowolnie podać m.in. cel, masę ciała, wymiary, ograniczenia zdrowotne, trening, żywienie, sen i samopoczucie — wyłącznie po to, by Kwant wyliczył plan i korygował go w check-inach. Podstawą przetwarzania jest Twoja zgoda (w tym wyraźna zgoda na dane dotyczące zdrowia); podanie danych jest dobrowolne, ale bez nich nie da się przeprowadzić testu.</p>
+<p><strong>Kto ma dostęp:</strong> zgłoszenia z formularza przechodzą przez usługę FormSubmit i trafiają na skrzynkę Gmail projektu. Strona jest hostowana na GitHub Pages, aplikacja testowa na Streamlit. Treści potrzebne do wygenerowania odpowiedzi trenera mogą być przetwarzane przez model AI Google Gemini. Nie sprzedajemy danych i nie używamy ich do reklam. Nie wpisuj w aplikacji danych, których nie chcesz udostępnić tym usługom (np. numeru PESEL, dokumentacji medycznej, danych innych osób).</p>
+<p><strong>Jak długo:</strong> zgłoszenia i dane testowe przechowujemy tylko na czas rekrutacji i testów, a potem je usuwamy — wcześniej, jeśli wycofasz zgodę lub poprosisz o usunięcie. Ponieważ to wersja testowa, dane mogą też zniknąć przy aktualizacjach; nie gwarantujemy ich trwałości ani kopii zapasowych.</p>
+<p><strong>Twoje prawa:</strong> masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia oraz wycofania zgody w każdej chwili — napisz na <a href="mailto:kwantfit.app@gmail.com">kwantfit.app@gmail.com</a>. Konto w aplikacji możesz też usunąć samodzielnie w jej ustawieniach. Masz również prawo skargi do Prezesa Urzędu Ochrony Danych Osobowych.</p>
+<p><strong>Cookies:</strong> ta strona nie używa własnych plików cookies analitycznych ani marketingowych. Usługi zewnętrzne (GitHub Pages, FormSubmit, Streamlit) mogą stosować własne cookies techniczne zgodnie ze swoimi zasadami.</p>
+<p><strong>Zasady testów:</strong> testy są dla osób pełnoletnich, bezpłatne i dobrowolne; możesz zrezygnować w każdej chwili. Kwant to narzędzie treningowo-żywieniowe w fazie testów, nie wyrób medyczny — nie zastępuje konsultacji lekarskiej, fizjoterapeutycznej ani dietetycznej. Przy kontuzji, chorobie, ciąży lub zaburzeniach odżywiania skonsultuj plan ze specjalistą i nie trenuj wbrew jego zaleceniom.</p>
+<p class="note">Ostatnia aktualizacja: 22 grudnia 2026 r. Przed startem płatnej wersji opublikujemy pełną politykę prywatności i regulamin.</p>
+</div></section>
 </main>
-<footer><div class="wrap">Kwant · kwantfit.app · <a href="https://ai-trener-personalny-zrcm9ekhipfi2uahcghffv.streamlit.app/">wersja testowa</a> · kontakt: <a href="mailto:kwantfit.app@gmail.com">kwantfit.app@gmail.com</a></div></footer>
+<footer><div class="wrap">Kwant · kwantfit.app · <a href="https://ai-trener-personalny-zrcm9ekhipfi2uahcghffv.streamlit.app/">wersja testowa</a> · <a href="#prywatnosc">prywatność i zasady testów</a> · kontakt: <a href="mailto:kwantfit.app@gmail.com">kwantfit.app@gmail.com</a></div></footer>
 <script>
 if (new URLSearchParams(location.search).get('zapis') === 'ok') {
   document.getElementById('msg').textContent = 'Dzięki! Zgłoszenie wysłane — odezwiemy się e-mailem.';
