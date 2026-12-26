@@ -7,7 +7,7 @@
 <meta name="description" content="Kwant: plan treningowy, kalorie, makra, kroki i cotygodniowy check-in. Reguły liczą. AI komunikuje. Zapisz się na testy.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%239B2242'/%3E%3Cellipse cx='50' cy='50' rx='40' ry='16' fill='none' stroke='%23E88AA5' stroke-width='4.5' transform='rotate(-24 50 50)'/%3E%3Cpath d='M34 22 V78 M67 22 L41 47 M45 52 L69 78' fill='none' stroke='white' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='86.5' cy='33.7' r='6' fill='%23E88AA5'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#131014;--card:#1F1A20;--text:#F6F1F3;--muted:#C9B8BF;--accent:#E5486C;--burgundy:#9B2242;--border:#3A2B33}
+:root{--bg:#131014;--card:#1F1A20;--text:#F6F1F3;--muted:#C9B8BF;--accent:#E5486C;--burgundy:#9B2242;--border:#3A2B33;--pink:#E88AA5}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
 a{color:#FFB3C2}header{position:sticky;top:0;background:rgba(19,16,20,.92);border-bottom:1px solid var(--border);backdrop-filter:blur(8px)}
 .wrap{max-width:1024px;margin:0 auto;padding:0 20px}.bar{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
@@ -22,6 +22,56 @@ form{background:var(--card);border:1px solid var(--border);border-radius:16px;pa
 label{font-weight:600}input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:#171218;color:var(--text);font-size:1rem;margin-top:6px}
 .check{font-weight:400;color:var(--muted)}.check input{width:auto;margin-right:8px}
 .note{color:var(--muted);font-size:.95rem}.msg{font-weight:700}footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted)}
+.tut-lead{color:var(--muted);max-width:640px;margin:0 0 28px}
+#tutorial .tut-tut{display:grid;grid-template-columns:400px 1fr;gap:36px;align-items:center}
+@media(max-width:760px){#tutorial .tut-tut{grid-template-columns:1fr;justify-items:center}}
+/* telefon */
+#tutorial .tut-phone{position:relative;width:min(400px,96vw);aspect-ratio:9/16;max-height:640px;background:#171218;border:1px solid var(--border);border-radius:36px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);user-select:none;-webkit-user-select:none;touch-action:pan-y}
+#tutorial .tut-segments{position:absolute;top:14px;left:16px;right:16px;display:flex;gap:5px;z-index:5}
+#tutorial .tut-seg{flex:1;height:4px;border-radius:99px;background:rgba(246,241,243,.25);overflow:hidden}
+#tutorial .tut-seg i{display:block;height:100%;width:0;background:var(--pink);border-radius:99px}
+#tutorial .tut-seg.done i{width:100%}
+#tutorial .tut-screen{position:absolute;inset:0;padding:44px 18px 64px;display:flex;flex-direction:column;opacity:0;transform:translateX(26px);pointer-events:none;transition:opacity .32s ease,transform .32s ease}
+#tutorial .tut-screen.active{opacity:1;transform:none;pointer-events:auto}
+#tutorial .tut-screen.prev{transform:translateX(-26px)}
+#tutorial .tut-kicker{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--pink)}
+#tutorial .tut-screen h3{font-size:1.65rem;line-height:1.15;margin:8px 0 10px}
+#tutorial .tut-screen p{color:var(--muted);margin:0 0 16px;font-size:.98rem}
+#tutorial .tut-mock{margin-top:auto;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px;display:grid;gap:10px}
+#tutorial .tut-field{background:#171218;border:1px solid var(--border);border-radius:10px;padding:11px 12px;color:var(--muted);font-size:.92rem}
+#tutorial .tut-btn{display:block;text-align:center;background:var(--burgundy);color:#fff;text-decoration:none;padding:13px 18px;border-radius:999px;font-weight:700;border:0;font-size:1rem;cursor:pointer}
+#tutorial .tut-btn.ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
+#tutorial .tut-row{display:flex;gap:8px}#tutorial .tut-row>*{flex:1}
+#tutorial .tut-chip{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:.86rem;color:var(--muted)}
+#tutorial .tut-chip.on{background:var(--burgundy);border-color:var(--burgundy);color:#fff;font-weight:700}
+#tutorial .tut-big{font-size:clamp(1.4rem,6vw,1.75rem);font-weight:800;line-height:1;white-space:nowrap;letter-spacing:-.02em}#tutorial .tut-unit{color:var(--muted);font-size:.85rem;white-space:nowrap}
+#tutorial .tut-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}
+#tutorial .tut-grid3 #tutorial .tut-cell{background:#171218;border:1px solid var(--border);border-radius:12px;padding:10px 2px;min-width:0}
+#tutorial .tut-ex{display:flex;justify-content:space-between;gap:8px;background:#171218;border:1px solid var(--border);border-radius:12px;padding:11px 12px;font-size:.92rem}
+#tutorial .tut-ex b{white-space:nowrap}#tutorial .tut-ex span{color:var(--muted)}
+#tutorial .tut-tap{position:relative}
+#tutorial .tut-tap::after{content:"";position:absolute;inset:-5px;border:2px solid var(--pink);border-radius:999px;animation:tutPulse 1.6s ease-out infinite;pointer-events:none}
+@keyframes tutPulse{0%{opacity:.9;transform:scale(.98)}70%{opacity:0;transform:scale(1.05)}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#tutorial .tut-tap::after{animation:none}#tutorial .tut-screen{transition:none}}
+#tutorial .tut-slider{height:6px;border-radius:99px;background:#171218;border:1px solid var(--border);position:relative}
+#tutorial .tut-slider i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--accent)}
+#tutorial .tut-slider b{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:#fff;transform:translate(-50%,-50%)}
+#tutorial .tut-bubble{background:#171218;border:1px solid var(--border);border-radius:14px;padding:11px 13px;font-size:.93rem}
+#tutorial .tut-bubble.me{background:var(--burgundy);border-color:var(--burgundy);margin-left:36px}
+#tutorial .tut-hint{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:var(--muted);font-size:.82rem;z-index:5}
+#tutorial .tut-zone{position:absolute;top:0;bottom:0;width:38%;z-index:4;background:none;border:0;cursor:pointer;padding:0}
+#tutorial .tut-zone.left{left:0}#tutorial .tut-zone.right{right:0}
+#tutorial .tut-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:rgba(31,26,32,.85);color:var(--text);font-size:1.05rem;cursor:pointer}
+#tutorial .tut-arrow.l{left:6px}#tutorial .tut-arrow.r{right:6px}#tutorial .tut-arrow:disabled{opacity:.3;cursor:default}
+/* opis obok */
+#tutorial .tut-steps{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#tutorial .tut-steps button{width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:14px;padding:12px 14px;color:var(--muted);font:inherit;cursor:pointer;display:flex;gap:12px;align-items:baseline}
+#tutorial .tut-steps button b{color:var(--pink);font-size:1.05rem;min-width:1.2em}
+#tutorial .tut-steps button strong{color:var(--text);display:block}
+#tutorial .tut-steps button.active{background:var(--card);border-color:var(--border);color:var(--muted)}
+#tutorial .tut-steps button:focus-visible,#tutorial .tut-arrow:focus-visible,#tutorial .tut-zone:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+#tutorial .tut-mock-note{color:var(--muted);font-size:.82rem;margin-top:14px}
+
 </style>
 </head>
 <body>
@@ -37,11 +87,110 @@ label{font-weight:600}input,select{width:100%;padding:12px;border-radius:10px;bo
 <div class="cta"><a class="btn" href="#zapis">Zapisz się na testy</a><a class="btn secondary" href="https://ai-trener-personalny-zrcm9ekhipfi2uahcghffv.streamlit.app/">Zobacz wersję testową</a></div>
 <p class="note">Wersja testowa — dane testowe mogą zniknąć przy aktualizacjach.</p>
 </div>
-<section><h2>Jak działa</h2><div class="grid">
-<div class="card"><h3>1. Diagnoza w kilka minut</h3><p>Cel, doświadczenie, sprzęt, dni treningowe i ograniczenia. Kwant pyta tylko o to, co wpływa na liczby.</p></div>
-<div class="card"><h3>2. Reguły liczą plan</h3><p>Księga Zasad v2.1 układa trening, kalorie, makra i kroki. Te same dane zawsze dają ten sam wynik.</p></div>
-<div class="card"><h3>3. Check-in co tydzień</h3><p>Masa ciała, energia, sen i motywacja. System koryguje obciążenia i żywienie, trener tłumaczy zmiany.</p></div>
-</div></section>
+<section id="tutorial" aria-label="Tutorial obsługi Kwanta">
+<h2>Zobacz, jak działa Kwant</h2>
+<p class="tut-lead">Siedem ekranów, minuta klikania. Klikaj w prawą stronę telefonu, żeby przejść dalej — jak w stories.</p>
+<div class="tut-tut">
+<div class="tut-phone" id="tut-phone">
+  <div class="tut-segments" id="tut-segments" aria-hidden="true"></div>
+
+  <article class="tut-screen">
+    <span class="tut-kicker">Krok 1 · Konto</span>
+    <h3>Zakładasz konto</h3>
+    <p>E-mail i hasło, nic więcej. Bez karty — testy kohorty 1 są darmowe.</p>
+    <div class="tut-mock">
+      <div class="tut-field">twoj@email.pl</div>
+      <div class="tut-field">••••••••</div>
+      <span class="tut-btn tut-tap">Załóż konto</span>
+      <span class="tut-btn ghost">Mam już konto</span>
+    </div>
+  </article>
+
+  <article class="tut-screen">
+    <span class="tut-kicker">Krok 2 · Ankieta</span>
+    <h3>Odpowiadasz na kilka pytań</h3>
+    <p>Cel, doświadczenie, sprzęt, dni treningowe i ograniczenia. Kwant pyta tylko o to, co wpływa na liczby. Nie chcesz treningu? Jest tryb „Tylko żywienie”.</p>
+    <div class="tut-mock">
+      <div><span class="tut-chip on">Redukcja</span> <span class="tut-chip">Masa</span> <span class="tut-chip">Utrzymanie</span></div>
+      <div><span class="tut-chip on">Siłownia</span> <span class="tut-chip">Dom</span> <span class="tut-chip">Bez sprzętu</span></div>
+      <div class="tut-field">Dni treningowe: <b style="color:var(--text)">4 / tydzień</b></div>
+      <span class="tut-btn tut-tap">Zapisz profil</span>
+    </div>
+  </article>
+
+  <article class="tut-screen">
+    <span class="tut-kicker">Krok 3 · Twój plan</span>
+    <h3>Dostajesz liczby, nie zgadywanie</h3>
+    <p>Reguły prawdziwych trenerów liczą kalorie, makro, cel kroków i plan tygodnia. Te same dane zawsze dają ten sam wynik — żadnego losowego makro.</p>
+    <div class="tut-mock">
+      <div class="tut-grid3">
+        <div class="tut-cell"><div class="tut-big">2&nbsp;380</div><div class="tut-unit">kcal / dzień</div></div>
+        <div class="tut-cell"><div class="tut-big">200&nbsp;g</div><div class="tut-unit">białka</div></div>
+        <div class="tut-cell"><div class="tut-big">9&nbsp;000</div><div class="tut-unit">kroków</div></div>
+      </div>
+      <div class="tut-ex"><span>Upper / Lower</span><b>4 treningi</b></div>
+      <div class="tut-ex"><span>Każda partia</span><b>min. 2× / tydz.</b></div>
+    </div>
+  </article>
+
+  <article class="tut-screen">
+    <span class="tut-kicker">Krok 4 · Trening</span>
+    <h3>Trenujesz z kartami ćwiczeń</h3>
+    <p>Każde ćwiczenie to karta: serie × powtórzenia, zapas (RIR) i wskazówka techniczna. Zrobioną serię logujesz jednym tapnięciem w dzienniczku.</p>
+    <div class="tut-mock">
+      <div class="tut-ex"><span>Wyciskanie hantli skos</span><b>3 × 8–10</b></div>
+      <div class="tut-ex"><span>Ściąganie drążka</span><b>3 × 10–12</b></div>
+      <div class="tut-row"><span class="tut-btn ghost">Seria 1 ✓</span><span class="tut-btn tut-tap">Seria 2</span></div>
+    </div>
+  </article>
+
+  <article class="tut-screen">
+    <span class="tut-kicker">Krok 5 · Życie</span>
+    <h3>Plan się wysypał? Kwant się dostosowuje</h3>
+    <p>Masz tylko 30 minut, sprzęt zajęty albo boli kolano — klikasz sytuację, a Kwant proponuje zmianę. Ty decydujesz: tylko dziś, czy na stałe. Nic nie zmienia się bez Twojej zgody.</p>
+    <div class="tut-mock">
+      <div><span class="tut-chip on">Mam tylko 30 minut</span></div>
+      <div><span class="tut-chip">Sprzęt zajęty</span> <span class="tut-chip">Boli mnie…</span></div>
+      <div class="tut-row"><span class="tut-btn tut-tap">Tylko dziś</span><span class="tut-btn ghost">Na stałe</span></div>
+    </div>
+  </article>
+
+  <article class="tut-screen">
+    <span class="tut-kicker">Krok 6 · Check-in</span>
+    <h3>Raz w tygodniu: 2 minuty</h3>
+    <p>Średnia waga, sen, energia i kroki. Na tej podstawie Kwant koryguje obciążenia i żywienie — komfort, który pomoże osiągnąć cele, bez karania za słabszy tydzień.</p>
+    <div class="tut-mock">
+      <div class="tut-field">Średnia waga: <b style="color:var(--text)">80,4 kg</b></div>
+      <div><div class="tut-unit" style="margin-bottom:6px">Sen: 7,5 h</div><div class="tut-slider"><i style="width:72%"></i><b style="left:72%"></b></div></div>
+      <div><div class="tut-unit" style="margin-bottom:6px">Energia</div><div class="tut-slider"><i style="width:60%"></i><b style="left:60%"></b></div></div>
+      <span class="tut-btn tut-tap">Wyślij check-in</span>
+    </div>
+  </article>
+
+  <article class="tut-screen">
+    <span class="tut-kicker">Krok 7 · Trener</span>
+    <h3>Pytasz trenera, kiedy chcesz</h3>
+    <p>Victor, Maya, Jake albo Neutral — ten sam system, inny ton. Trener tłumaczy liczby po ludzku i odpowiada na pytania w czacie.</p>
+    <div class="tut-mock">
+      <div class="tut-bubble me">Dlaczego dziś mniej serii?</div>
+      <div class="tut-bubble">Słabszy sen w tym tygodniu, więc schodzimy z objętością na jeden trening. Wracamy do planu, gdy sen się poprawi.</div>
+      <a class="tut-btn tut-tap" href="#zapis">Chcę testować Kwanta</a>
+    </div>
+  </article>
+
+  <button class="tut-zone left" id="tut-zoneL" aria-label="Poprzedni ekran"></button>
+  <button class="tut-zone right" id="tut-zoneR" aria-label="Następny ekran"></button>
+  <button class="tut-arrow l" id="tut-prev" aria-label="Poprzedni ekran">‹</button>
+  <button class="tut-arrow r" id="tut-next" aria-label="Następny ekran">›</button>
+  <div class="tut-hint" id="tut-hint">Kliknij w prawą stronę, aby przejść dalej</div>
+</div>
+
+<div>
+  <ol class="tut-steps" id="tut-steps"></ol>
+  <p class="tut-mock-note">Ekrany w telefonie to makiety poglądowe w stylu Kwanta, nie zrzuty z aplikacji. Liczby na ekranie 3 są przykładowe.</p>
+</div>
+</div>
+</section>
 <section><h2>Co dostajesz</h2><div class="grid">
 <div class="card"><h3>Plan treningowy</h3><p>Każda partia minimum 2× w tygodniu, karty ćwiczeń zamiast tabel.</p></div>
 <div class="card"><h3>Kalorie i makra</h3><p>Białko 1,8–2,2 g/kg, bezpieczne tempo zmiany masy wybierasz Ty.</p></div>
@@ -81,6 +230,45 @@ label{font-weight:600}input,select{width:100%;padding:12px;border-radius:10px;bo
 </main>
 <footer><div class="wrap">Kwant · kwantfit.app · <a href="https://ai-trener-personalny-zrcm9ekhipfi2uahcghffv.streamlit.app/">wersja testowa</a> · <a href="#prywatnosc">prywatność i zasady testów</a> · kontakt: <a href="mailto:kwantfit.app@gmail.com">kwantfit.app@gmail.com</a></div></footer>
 <script>
+
+const screens=[...document.querySelectorAll('#tutorial .tut-screen')];
+const titles=['Zakładasz konto','Odpowiadasz na kilka pytań','Dostajesz liczby, nie zgadywanie','Trenujesz z kartami ćwiczeń','Plan się wysypał? Kwant się dostosowuje','Raz w tygodniu: 2 minuty','Pytasz trenera, kiedy chcesz'];
+const segBox=document.getElementById('tut-segments'), stepsBox=document.getElementById('tut-steps');
+screens.forEach((_,i)=>{
+  const s=document.createElement('div');s.className='seg';s.innerHTML='<i></i>';segBox.appendChild(s);
+  const li=document.createElement('li');
+  li.innerHTML=`<button type="button"><b>${i+1}</b><span><strong>${titles[i]}</strong></span></button>`;
+  li.querySelector('button').addEventListener('click',()=>go(i));
+  stepsBox.appendChild(li);
+});
+const segs=[...segBox.children], stepBtns=[...stepsBox.querySelectorAll('button')];
+let cur=0;
+function go(n){
+  cur=Math.max(0,Math.min(screens.length-1,n));
+  screens.forEach((s,i)=>{s.classList.toggle('active',i===cur);s.classList.toggle('tut-prev',i<cur);});
+  segs.forEach((s,i)=>s.classList.toggle('done',i<=cur));
+  stepBtns.forEach((b,i)=>b.classList.toggle('active',i===cur));
+  document.getElementById('tut-prev').disabled=cur===0;
+  document.getElementById('tut-next').disabled=cur===screens.length-1;
+  document.getElementById('tut-zoneR').style.pointerEvents=cur===screens.length-1?'none':'auto'; document.getElementById('tut-hint').textContent=cur===screens.length-1?'To wszystko — zapis na testy jest pod spodem':'Kliknij w prawą stronę, aby przejść dalej';
+}
+document.getElementById('tut-zoneR').addEventListener('click',()=>go(cur+1));
+document.getElementById('tut-zoneL').addEventListener('click',()=>go(cur-1));
+document.getElementById('tut-next').addEventListener('click',()=>go(cur+1));
+document.getElementById('tut-prev').addEventListener('click',()=>go(cur-1));
+document.addEventListener('keydown',e=>{ if(e.target.matches('input,select,textarea'))return; const r=document.getElementById('tutorial').getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight)return;
+  if(e.key==='ArrowRight')go(cur+1);
+  if(e.key==='ArrowLeft')go(cur-1);
+});
+let startX=null;const phone=document.getElementById('tut-phone');
+phone.addEventListener('touchstart',e=>startX=e.touches[0].clientX,{passive:true});
+phone.addEventListener('touchend',e=>{
+  if(startX===null)return;
+  const dx=e.changedTouches[0].clientX-startX;startX=null;
+  if(Math.abs(dx)>40)go(cur+(dx<0?1:-1));
+},{passive:true});
+go(0);
+
 if (new URLSearchParams(location.search).get('zapis') === 'ok') {
   document.getElementById('msg').textContent = 'Dzięki! Zgłoszenie wysłane — odezwiemy się e-mailem.';
 }
